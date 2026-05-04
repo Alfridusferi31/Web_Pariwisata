@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Manggarai Tengah - Surga di Jantung Flores</title>
+
+    <meta name="google-site-verification" content="Gm4ehX4P1KfXAHfT4_GcFFt3ueOKH62tOZdhvsmE65c" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2d5a27;
+            --secondary-color: #a47148;
+            --light-bg: #f4f7f4;
+            --dark-text: #222;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
+                url('asset/02.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('asset/wae\ robo.jpg') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Main Layout --- */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0 auto;
+        }
+
+        /* --- Gallery System (3/12 Style - 4 Columns) --- */
+        .gallery-grid {
+            display: grid;
+            /* 3/12 atau 4 Kolom di Desktop */
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(45, 90, 39, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            backdrop-filter: blur(2px);
+        }
+
+        .gallery-overlay i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-overlay span {
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* --- Footer --- */
+
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* --- Responsive Queries --- */
+
+
+        .btn:hover {
+            background-color: #8b5d3a;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0 auto;
+        }
+
+        /* Destinations Grid */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .location-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .selengkapnya-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .selengkapnya-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* About & Map Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 20px 20px 0 var(--light-bg);
+            object-fit: cover;
+            height: 400px;
+        }
+
+        /* Contact/Map Section */
+        .contact-section {
+            background-color: var(--light-bg);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 0;
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 50px 10% 20px;
+            text-align: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-content,
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-mountain"></i> MANGGARAI TENGAH
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#destinations">Destinasi</a></li>
+            <li><a href="#gallery">Galeri</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <a href="#destinations" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">Eksplor</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Temukan Kedamaian di Flores</h1>
+        <p>Jelajahi keajaiban budaya, bentang alam hijau yang megah, dan keramahan yang tak terlupakan di Kabupaten
+            Manggarai Tengah.</p>
+        <a href="#destinations" class="btn">Mulai Petualangan</a>
+    </section>
+
+    <!-- Destination Section -->
+    <section id="destinations" style="background-color: var(--light-bg);">
+        <div class="section-title">
+            <h2>Destinasi Unggulan</h2>
+            <div class="underline"></div>
+            <p style="margin-top: 15px;">Eksplorasi keindahan alam dan budaya Manggarai Tengah</p>
+        </div>
+
+        <div class="destinations-grid">
+            <!-- Wae Rebo -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/wae\ robo.jpg');">
+                </div>
+                <div class="card-content">
+                    <h3>Wae Rebo</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Satarmese Barat</div>
+                    <p>Kampung adat di atas awan yang telah mendunia, menawarkan arsitektur Mbaru Niang yang megah dan
+                        budaya leluhur yang kental.</p>
+                    <div class="card-footer">
+                        <a href="waeRebo.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Wae+Rebo" target="_blank" class="selengkapnya-link"
+                            style="color: var(--secondary-color);"><i class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kampung Adat Todo -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/Kampung\ Adat\ Todo.jpg');">
+                </div>
+                <div class="card-content">
+                    <h3>Kampung Adat Todo</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Satar Mese Utara</div>
+                    <p>Pusat sejarah Kerajaan Manggarai kuno. Tempat terbaik untuk memahami silsilah dan kebanggaan
+                        masyarakat Manggarai.</p>
+                    <div class="card-footer">
+                        <a href="kampungTodo.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Kampung+Adat+Todo" target="_blank"
+                            class="selengkapnya-link" style="color: var(--secondary-color);"><i
+                                class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sawah Lingko -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/Sawa\ lingko.jpg');">
+                </div>
+                <div class="card-content">
+                    <h3>Sawah Lingko (Spider Web)</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Cancar</div>
+                    <p>Fenomena agrikultur unik dengan pola jaring laba-laba, simbol keadilan pembagian tanah adat bagi
+                        warga.</p>
+                    <div class="card-footer">
+                        <a href="sawaLingko.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Sawah+Lingko+Cancar" target="_blank"
+                            class="selengkapnya-link" style="color: var(--secondary-color);"><i
+                                class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantai Iteng -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/Pantai\ Iteng.jfif');">
+                </div>
+                <div class="card-content">
+                    <h3>Pantai Iteng</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Satarmese</div>
+                    <p>Pantai berpasir putih di pesisir selatan Manggarai dengan ombak yang tenang dan pemandangan laut
+                        lepas yang memukau.</p>
+                    <div class="card-footer">
+                        <a href="pantaiIteng.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Pantai+Iteng" target="_blank"
+                            class="selengkapnya-link" style="color: var(--secondary-color);"><i
+                                class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pulau Mules -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/Pulau\ Mules.jpg');">
+                </div>
+                <div class="card-content">
+                    <h3>Pulau Mules</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Pesisir Selatan</div>
+                    <p>Satu-satunya pulau di lepas pantai Manggarai. Tempat ideal untuk snorkeling dan melihat padang
+                        savana yang luas.</p>
+                    <div class="card-footer">
+                        <a href="nucaMolas.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Pulau+Mules" target="_blank"
+                            class="selengkapnya-link" style="color: var(--secondary-color);"><i
+                                class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danau Ranamese -->
+            <div class="destination-card">
+                <div class="card-img" style="background-image: url('asset/Danau\ Ranamese.jfif');">
+                </div>
+                <div class="card-content">
+                    <h3>Danau Ranamese</h3>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Borong</div>
+                    <p>Hutan hujan tropis yang menyelimuti danau vulkanik tenang, menciptakan atmosfer mistis dan
+                        menyegarkan.</p>
+                    <div class="card-footer">
+                        <a href="danauRanamese.html" class="selengkapnya-link">Selengkapnya <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.google.com/maps/search/Danau+Ranamese" target="_blank"
+                            class="selengkapnya-link" style="color: var(--secondary-color);"><i
+                                class="fas fa-map"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Galeri Wisata Manggarai</h2>
+            <div class="underline"></div>
+            <p style="margin-top: 15px; color: #666;">Koleksi destinasi ikonik di Kabupaten Manggarai Tengah dan
+                sekitarnya.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="asset/wae robo.jpg" alt="Wae Rebo">
+                <div class="gallery-overlay">
+                    <i class="fas fa-home"></i>
+                    <span>Wae Rebo</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="asset/Sawa lingko.jpg" alt="Sawah Lingko">
+                <div class="gallery-overlay">
+                    <i class="fas fa-leaf"></i>
+                    <span>Sawah Lingko</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="asset/Kampung Adat Todo.jpg" alt="Kampung Todo">
+                <div class="gallery-overlay">
+                    <i class="fas fa-monument"></i>
+                    <span>Kampung Todo</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="asset/Danau Ranamese.jfif" alt="Danau Ranamese">
+                <div class="gallery-overlay">
+                    <i class="fas fa-water"></i>
+                    <span>Danau Ranamese</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="asset/Pantai Iteng.jfif" alt="Pantai Iteng">
+                <div class="gallery-overlay">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Pantai Iteng</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="asset/Pulau Mules.jpg" alt="Pulau Mules">
+                <div class="gallery-overlay">
+                    <i class="fas fa-ship"></i>
+                    <span>Pulau Mules</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#"
+            style="color:white; font-size: 1.8rem; text-decoration:none; display:block; margin-bottom: 20px;">MANGGARAI
+            TENGAH</a>
+        <div class="social-links" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+            <a href="#" style="color:white;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color:white;"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p>&copy; 2024 Dinas Pariwisata Manggarai Tengah. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hover effect for gallery overlay (simple implementation)
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', () => item.querySelector('.gallery-overlay').style.opacity = '1');
+            item.addEventListener('mouseleave', () => item.querySelector('.gallery-overlay').style.opacity = '0');
+        });
+    </script>
+</body>
+
+</html>

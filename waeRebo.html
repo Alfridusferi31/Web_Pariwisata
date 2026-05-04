@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wae Rebo - Desa di Atas Awan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #a47148;
+            --dark: #1a1c1a;
+            --text: #4a4a4a;
+            --bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* Layout Utama */
+        .detail-container {
+            display: flex;
+            min-height: 100vh;
+            flex-wrap: wrap;
+        }
+
+        /* Bagian Gambar Responsif */
+        .image-side {
+            flex: 1;
+            min-width: 50%;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .image-side div {
+            width: 100%;
+            height: 100%;
+            background-image: url('asset/wae robo.jpg');
+            /* Pastikan path ini benar */
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .image-side:hover div {
+            transform: scale(1.05);
+        }
+
+        /* Bagian Konten Teks */
+        .content-side {
+            flex: 1;
+            min-width: 50%;
+            padding: 80px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        .category {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--dark);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 40px;
+        }
+
+        .location i {
+            color: var(--accent);
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .description::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 10px;
+            width: 2px;
+            height: 80%;
+            background-color: var(--accent);
+            opacity: 0.3;
+        }
+
+        /* Fitur List */
+        .highlights {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .highlights li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .highlights i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        /* Tombol Aksi */
+        .action-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .map-link {
+            padding: 15px 35px;
+            background-color: var(--dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-link:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 1024px) {
+            .image-side {
+                min-width: 100%;
+                height: 60vh;
+                position: relative;
+            }
+
+            .content-side {
+                min-width: 100%;
+                padding: 50px 7%;
+            }
+
+            .detail-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="detail-container">
+        <!-- Sisi Gambar -->
+        <div class="image-side">
+            <div role="img" aria-label="Pemandangan Desa Wae Rebo"></div>
+        </div>
+
+        <!-- Sisi Konten -->
+        <article class="content-side">
+            <span class="category">Warisan Budaya UNESCO</span>
+            <h1>Wae Rebo: Desa Adat di Atas Awan</h1>
+
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Satarmese Barat, Manggarai Tengah, NTT</span>
+            </div>
+
+            <div class="description">
+                Wae Rebo bukan sekadar destinasi, melainkan perjalanan spiritual menembus kabut pegunungan Flores.
+                Tersembunyi di ketinggian 1.200 mdpl, desa ini menjaga tujuh rumah adat "Mbaru Niang" yang berbentuk
+                kerucut sempurna, melambangkan harmoni antara manusia, alam, dan leluhur yang telah terjaga selama
+                belasan generasi.
+            </div>
+
+            <ul class="highlights">
+                <li><i class="fas fa-home"></i> 7 Rumah Mbaru Niang</li>
+                <li><i class="fas fa-cloud"></i> Ketinggian 1.200 MDPL</li>
+                <li><i class="fas fa-mug-hot"></i> Kopi Khas Manggarai</li>
+                <li><i class="fas fa-stars"></i> Langit Bertabur Bintang</li>
+            </ul>
+
+            <div class="action-group">
+                <a href="https://www.google.com/maps/search/Wae+Rebo" target="_blank" class="map-link">
+                    <i class="fas fa-location-arrow"></i> Petunjuk Arah Peta
+                </a>
+            </div>
+        </article>
+    </main>
+
+</body>
+
+</html>
